@@ -1,0 +1,56 @@
+[package]
+name = "cxncher"
+description = "Command-line front end: inspect, census, convert, run."
+version = "0.7.7"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "cxncher"
+path = "src/main.rs"
+
+[dependencies]
+cxncher-core.workspace = true
+cxncher-pe.workspace = true
+cxncher-loader.workspace = true
+cxncher-hle.workspace = true
+cxncher-shader = { workspace = true, features = ["host"] }
+cxncher-game.workspace = true
+# Only for the diagnostics build's counting allocator (`main.rs` `HEAP`).
+cxncher-gpu.workspace = true
+mimalloc.workspace = true
+anyhow.workspace = true
+blake3.workspace = true
+memchr.workspace = true
+clap.workspace = true
+walkdir.workspace = true
+cxncher-tracy.workspace = true
+cxncher-ultrawide.workspace = true
+tracing.workspace = true
+
+[features]
+replay = ["cxncher-gpu/replay"]
+# Debug-level logs and the debugging switches (frame capture, stack dumps,
+# the host debug layer, scripted keys). Off in a plain release build.
+diagnostics = [
+    "cxncher-core/diagnostics",
+    "cxncher-gpu/diagnostics",
+    "cxncher-hle/diagnostics",
+    "cxncher-loader/diagnostics",
+    "cxncher-shader/diagnostics",
+]
+# A Tracy profiler client (`cxncher-tracy`): zones, frame marks, plots and
+# thread names for `tracy-profiler` or `tracy-capture` to read. Off in the
+# release and diag builds.
+tracy = ["cxncher-tracy/tracy"]
+# NVIDIA's Aftermath on Windows (`cxncher-gpu` `aftermath.rs`, `CXNCHER_AFTERMATH`): built only
+# when asked for (`--features aftermath`).
+aftermath = ["cxncher-hle/aftermath"]
+# Periodically flush LLVM PGO counters during -Cprofile-generate training runs
+# (CXNCHER exits via TerminateProcess so atexit handlers do not run).
+pgo-flush = []
+
+[lints]
+workspace = true

@@ -1,0 +1,905 @@
+/* ============================================================================
+ * CXNCHER — Liquid Glass (rediseño visual aprobado por cxnfu, 2026-12-20)
+ * ----------------------------------------------------------------------------
+ * Capa visual sobre el tema cxnfu: cristal translúcido con blur real,
+ * bordes luminosos, elementos flotantes, paleta Mirada Neón (de la foto de cxnfu, 2026-12-21): negro índigo, violeta profundo, lavanda fría y magenta neón, con efectos 3D.
+ * Solo presentación: ninguna regla cambia layout funcional ni comportamiento.
+ * Revertir = quitar el import de glass.css en main.ts.
+ * ============================================================================ */
+
+:root[data-theme="cxnfu"] {
+  --glass-fill: linear-gradient(155deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.04) 45%, rgba(157, 107, 255, 0.06));
+  --glass-bg: rgba(16, 8, 32, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --glass-border-hi: rgba(255, 255, 255, 0.30);
+  --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(255, 255, 255, 0.04), 0 24px 48px rgba(2, 0, 10, 0.42);
+  --glass-blur: blur(22px) saturate(160%);
+  --glass-blur-sm: blur(14px) saturate(150%);
+  --grad-main: linear-gradient(90deg, #7C5CFF 0%, #C44FE8 52%, #FF5CFF 100%);
+}
+
+/* ---------- Escena de fondo (detrás del cristal) ---------- */
+:root[data-theme="cxnfu"] body {
+  background:
+    radial-gradient(900px 620px at 88% 112%, rgba(255, 92, 255, 0.20), transparent 62%),
+    radial-gradient(1000px 700px at 6% -12%, rgba(124, 92, 255, 0.34), transparent 62%),
+    radial-gradient(680px 480px at 58% 38%, rgba(42, 20, 82, 0.30), transparent 65%),
+    linear-gradient(150deg, rgba(5, 3, 10, 0.84) 0%, rgba(11, 6, 24, 0.76) 55%, rgba(18, 7, 31, 0.80) 100%),
+    url('./assets/mirada-neon.jpg') center center / cover no-repeat,
+    linear-gradient(150deg, #05030A 0%, #0B0618 55%, #12071F 100%);
+}
+:root[data-theme="cxnfu"] .app-frame {
+  background: transparent;
+  box-shadow: none;
+}
+:root[data-theme="cxnfu"] .titlebar {
+  background: transparent;
+}
+:root[data-theme="cxnfu"] .shell {
+  background: transparent;
+}
+:root[data-theme="cxnfu"] .workspace {
+  background: transparent;
+  border-start-start-radius: 0;
+}
+
+/* ---------- Barra lateral flotante de cristal ---------- */
+:root[data-theme="cxnfu"] .rail {
+  margin: 18px 0 18px 18px;
+  border-radius: 28px;
+  background: var(--glass-fill), var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+:root[data-theme="cxnfu"] .wordmark-name {
+  background: linear-gradient(90deg, #E9E4FF, #B9AFFF 55%, #FF7CFF);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Navegación ---------- */
+:root[data-theme="cxnfu"] .nav-item {
+  border-radius: 14px;
+  border: 1px solid transparent;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+:root[data-theme="cxnfu"] .nav-item:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.07);
+}
+:root[data-theme="cxnfu"] .nav-item[aria-selected="true"] {
+  background: var(--grad-main);
+  border-color: rgba(255, 255, 255, 0.32);
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 10px 24px rgba(124, 92, 255, 0.45);
+}
+:root[data-theme="cxnfu"] .nav-item[aria-selected="true"]::before {
+  background: transparent;
+}
+:root[data-theme="cxnfu"] .nav-pill {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(255, 255, 255, 0.20);
+  color: #CFC6FF;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+/* ---------- Página Jugar ---------- */
+:root[data-theme="cxnfu"] .play-stack {
+  background: transparent;
+  border-radius: 0;
+}
+:root[data-theme="cxnfu"] .quick-card {
+  background: var(--glass-fill), rgba(16, 8, 32, 0.48);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 22px;
+  box-shadow: var(--glass-shadow);
+}
+:root[data-theme="cxnfu"] .facts-bar {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 16px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  padding: 10px 16px;
+}
+:root[data-theme="cxnfu"] .callout {
+  background: var(--glass-fill), rgba(16, 8, 32, 0.48);
+  -webkit-backdrop-filter: var(--glass-blur-sm);
+  backdrop-filter: var(--glass-blur-sm);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 16px 32px rgba(2, 0, 10, 0.35);
+}
+
+/* ---------- Controles en pastilla de cristal ---------- */
+:root[data-theme="cxnfu"] .segmented {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  padding: 3px;
+}
+:root[data-theme="cxnfu"] .seg-btn {
+  border-radius: 999px;
+}
+:root[data-theme="cxnfu"] .sync-pill {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20);
+  -webkit-backdrop-filter: var(--glass-blur-sm);
+  backdrop-filter: var(--glass-blur-sm);
+}
+:root[data-theme="cxnfu"] .select-wrap select,
+:root[data-theme="cxnfu"] select,
+:root[data-theme="cxnfu"] input[type="text"],
+:root[data-theme="cxnfu"] input[type="number"] {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* ---------- Botones ---------- */
+:root[data-theme="cxnfu"] .btn {
+  border-radius: 999px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+:root[data-theme="cxnfu"] .btn.primary {
+  background: var(--grad-main);
+  border-color: rgba(255, 255, 255, 0.30);
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 10px 24px rgba(124, 92, 255, 0.40);
+}
+:root[data-theme="cxnfu"] .btn-launch {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -2px 6px rgba(0, 0, 0, 0.22), 0 14px 34px rgba(157, 107, 255, 0.50);
+}
+:root[data-theme="cxnfu"] .btn-launch:hover {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.60), inset 0 -2px 6px rgba(0, 0, 0, 0.22), 0 16px 38px rgba(157, 107, 255, 0.58);
+}
+
+/* ---------- Barra de acción flotante ---------- */
+:root[data-theme="cxnfu"] .actionbar {
+  margin: 0 20px 18px;
+  border-radius: 28px;
+  background: var(--glass-fill), var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+/* ---------- Scrollbars ---------- */
+:root[data-theme="cxnfu"] ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+:root[data-theme="cxnfu"] ::-webkit-scrollbar-thumb {
+  background: rgba(157, 107, 255, 0.35);
+  border-radius: 99px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+:root[data-theme="cxnfu"] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(157, 107, 255, 0.55);
+  background-clip: padding-box;
+}
+:root[data-theme="cxnfu"] ::-webkit-scrollbar-track {
+  background: transparent;
+}
+/* ============================================================================
+ * CXNCHER — Liquid Glass · Pantalla 2: Ajustes
+ * ----------------------------------------------------------------------------
+ * Extensión de glass.css (pantalla Jugar, build 93a843c) para la vista de
+ * Ajustes. Selectores tomados del CSS real combinado del lanzador
+ * (css-actual-combinado.css): .settings-shell, .settings-content, .card,
+ * .flat-rows, .underline-tabs/.underline-tab, .switch/.switch-track,
+ * .slider-input, .theme-chip, .palette-trigger, .kb-toolbar/.kb-pill,
+ * .adv-disclosure/.adv-group-title, .search-wrap.
+ * Solo presentación: no cambia layout funcional, grid, tamaños de control
+ * ni comportamiento. Se pega al final de glass.css; revertir = quitar este
+ * bloque. Hereda los tokens ya definidos en glass.css:
+ * --glass-fill, --glass-bg, --glass-border, --glass-border-hi,
+ * --glass-shadow, --glass-blur, --glass-blur-sm y --grad-main.
+ * ============================================================================ */
+
+/* ---------- Contenedor de la vista ---------- */
+:root[data-theme="cxnfu"] .settings-content {
+  gap: 18px;
+}
+
+/* ---------- Paneles de cristal (tarjetas y grupos de filas) ---------- */
+:root[data-theme="cxnfu"] .settings-content .card,
+:root[data-theme="cxnfu"] .settings-content .flat-rows.inset {
+  background: var(--glass-fill), rgba(16, 8, 32, 0.48);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 22px;
+  box-shadow: var(--glass-shadow);
+}
+:root[data-theme="cxnfu"] .settings-content .flat-rows.inset {
+  padding: 6px 18px 10px;
+}
+:root[data-theme="cxnfu"] .settings-content .card {
+  padding: 16px 18px;
+}
+:root[data-theme="cxnfu"] .settings-content .card-head {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+/* Filas: separador de cristal suave en vez de línea plana */
+:root[data-theme="cxnfu"] .setting-row {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+:root[data-theme="cxnfu"] .setting-row:last-child {
+  border-bottom: 0;
+}
+/* Punto de "modificado" en el degradado de la casa */
+:root[data-theme="cxnfu"] .mod-dot {
+  background: var(--grad-main);
+}
+
+/* ---------- Pestañas de Ajustes ---------- */
+:root[data-theme="cxnfu"] .underline-tabs {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+}
+:root[data-theme="cxnfu"] .underline-tab {
+  border-radius: 999px 999px 0 0;
+}
+:root[data-theme="cxnfu"] .underline-tab:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+:root[data-theme="cxnfu"] .underline-tab[aria-selected="true"]::after {
+  background: var(--grad-main);
+  height: 3px;
+  border-radius: 3px;
+  box-shadow: 0 0 12px rgba(157, 107, 255, 0.55);
+}
+
+/* ---------- Interruptores (switch) ---------- */
+:root[data-theme="cxnfu"] .switch-track {
+  background: rgba(255, 255, 255, 0.10);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.20);
+  -webkit-backdrop-filter: var(--glass-blur-sm);
+  backdrop-filter: var(--glass-blur-sm);
+}
+:root[data-theme="cxnfu"] .switch-track::after {
+  background: #CFC6FF;
+  box-shadow: 0 2px 6px rgba(2, 0, 10, 0.45);
+}
+:root[data-theme="cxnfu"] .switch input:checked + .switch-track {
+  background: var(--grad-main);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.40),
+    0 6px 16px rgba(124, 92, 255, 0.40);
+}
+:root[data-theme="cxnfu"] .switch input:checked + .switch-track::after {
+  background: #ffffff;
+}
+
+/* ---------- Sliders con acento degradado ---------- */
+:root[data-theme="cxnfu"] .slider-input::-webkit-slider-runnable-track {
+  background: linear-gradient(
+    to right,
+    #C44FE8 0%,
+    #FF5CFF var(--fill, 0%),
+    rgba(255, 255, 255, 0.14) var(--fill, 0%),
+    rgba(255, 255, 255, 0.14) 100%
+  );
+}
+:root[data-theme="cxnfu"] .slider-input.is-default::-webkit-slider-runnable-track {
+  background: rgba(255, 255, 255, 0.14);
+}
+:root[data-theme="cxnfu"] .slider-input::-webkit-slider-thumb {
+  background: var(--grad-main);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 4px 12px rgba(124, 92, 255, 0.50);
+}
+:root[data-theme="cxnfu"] .slider-input.is-default::-webkit-slider-thumb {
+  background: rgba(255, 255, 255, 0.35);
+  box-shadow: none;
+}
+
+/* ---------- Chips de tema y selector de paleta ---------- */
+:root[data-theme="cxnfu"] .theme-chip,
+:root[data-theme="cxnfu"] .palette-trigger {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  -webkit-backdrop-filter: var(--glass-blur-sm);
+  backdrop-filter: var(--glass-blur-sm);
+}
+:root[data-theme="cxnfu"] .theme-chip:hover,
+:root[data-theme="cxnfu"] .palette-trigger:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--glass-border-hi);
+}
+:root[data-theme="cxnfu"] .theme-chip[aria-pressed="true"] {
+  background: var(--grad-main);
+  border-color: rgba(255, 255, 255, 0.32);
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 8px 20px rgba(124, 92, 255, 0.40);
+}
+
+/* ---------- Buscador de Avanzado ---------- */
+:root[data-theme="cxnfu"] .search-wrap .input,
+:root[data-theme="cxnfu"] .search-wrap input {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* ---------- Grupos avanzados y desplegables ---------- */
+:root[data-theme="cxnfu"] .adv-group-title {
+  background: transparent;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: #A79FE0;
+}
+:root[data-theme="cxnfu"] .adv-disclosure > summary {
+  border-radius: 14px;
+}
+:root[data-theme="cxnfu"] .adv-disclosure > summary:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+:root[data-theme="cxnfu"] .adv-disclosure[open] > summary {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+/* Código/rutas dentro de descripciones: chip de cristal chico */
+:root[data-theme="cxnfu"] .settings-sub code,
+:root[data-theme="cxnfu"] .setting-desc code {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 8px;
+}
+
+/* ---------- Barra y pastillas de atajos (Keybinds) ---------- */
+:root[data-theme="cxnfu"] .kb-toolbar {
+  background: var(--glass-fill), rgba(16, 8, 32, 0.48);
+  -webkit-backdrop-filter: var(--glass-blur-sm);
+  backdrop-filter: var(--glass-blur-sm);
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20);
+}
+:root[data-theme="cxnfu"] .kb-pill,
+:root[data-theme="cxnfu"] .kb-pad-tag {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+/* ---------- Página Partidas (Liquid Glass) ---------- */
+:root[data-theme="cxnfu"] .saves-page .save-current {
+  background: var(--glass-fill), var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 22px;
+  box-shadow: var(--glass-shadow);
+}
+:root[data-theme="cxnfu"] .saves-page .card-head {
+  border-bottom-color: rgba(255, 255, 255, 0.10);
+}
+:root[data-theme="cxnfu"] .saves-page .runtime-row {
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+:root[data-theme="cxnfu"] .saves-page .runtime-tag {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  -webkit-backdrop-filter: var(--glass-blur-sm);
+  backdrop-filter: var(--glass-blur-sm);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20);
+}
+:root[data-theme="cxnfu"] .saves-page .runtime-tag.setup-tag-ok {
+  border-color: rgba(74, 222, 128, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20), 0 0 14px rgba(74, 222, 128, 0.18);
+}
+:root[data-theme="cxnfu"] .saves-page .runtime-tag.setup-tag-warn {
+  border-color: rgba(250, 204, 21, 0.45);
+}
+:root[data-theme="cxnfu"] .saves-page .runtime-tag.setup-tag-bad {
+  border-color: rgba(248, 113, 113, 0.50);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20), 0 0 14px rgba(248, 113, 113, 0.18);
+}
+:root[data-theme="cxnfu"] .saves-page .dot.ok {
+  background: #4ade80;
+  box-shadow: 0 0 10px rgba(74, 222, 128, 0.65);
+}
+:root[data-theme="cxnfu"] .saves-page .dot.warn {
+  background: var(--warn);
+  box-shadow: 0 0 10px rgba(250, 204, 21, 0.55);
+}
+:root[data-theme="cxnfu"] .saves-page .save-path {
+  color: #B9AFFF;
+}
+:root[data-theme="cxnfu"] .saves-page .save-empty {
+  color: rgba(167, 159, 224, 0.75);
+}
+:root[data-theme="cxnfu"] .saves-page .save-undo {
+  border-top-color: rgba(255, 255, 255, 0.10);
+}
+:root[data-theme="cxnfu"] .save-confirm {
+  background: var(--glass-fill), rgba(12, 6, 26, 0.82);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border-hi);
+  border-radius: 24px;
+  box-shadow: var(--glass-shadow);
+}
+:root[data-theme="cxnfu"] .save-confirm::backdrop {
+  background: rgba(5, 3, 10, 0.62);
+}
+/* ---------- Página Mods (Liquid Glass) ---------- */
+:root[data-theme="cxnfu"] .mods-page .card {
+  background: var(--glass-fill), var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 22px;
+  box-shadow: var(--glass-shadow);
+  padding: 6px 18px 12px;
+}
+:root[data-theme="cxnfu"] .mods-page .mod-folder {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  -webkit-backdrop-filter: var(--glass-blur-sm);
+  backdrop-filter: var(--glass-blur-sm);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+:root[data-theme="cxnfu"] .mods-page .mod-row {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+}
+:root[data-theme="cxnfu"] .mods-page .mod-row:has(input:enabled):hover,
+:root[data-theme="cxnfu"] .mods-page .mod-row:focus-within {
+  background: rgba(255, 255, 255, 0.06);
+}
+:root[data-theme="cxnfu"] .mods-page .mod-path,
+:root[data-theme="cxnfu"] .mods-page .mod-row small {
+  color: rgba(167, 159, 224, 0.78);
+}
+:root[data-theme="cxnfu"] .mods-page .mod-warning {
+  background: rgba(250, 204, 21, 0.07);
+  border: 1px solid rgba(250, 204, 21, 0.22);
+  border-inline-start: 3px solid var(--warn);
+  border-radius: 12px;
+}
+:root[data-theme="cxnfu"] .mods-page .runtime-tag {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  -webkit-backdrop-filter: var(--glass-blur-sm);
+  backdrop-filter: var(--glass-blur-sm);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20);
+}
+/* ============================================================================
+ * CXNCHER — Liquid Glass · Pantalla: Sistema
+ * Selectores del CSS real combinado: .setup-steps/.setup-step/.step-num/
+ * .step-copy, .setup-extra-issue, .setup-flags, .setup-tag-ok/-warn/-bad,
+ * .readiness-pill, .verify-badge, .shader-drawer/-top/-title/-msg,
+ * .shader-progress, .shader-pct, .shader-counters/.shader-counter.
+ * Solo presentación. Se pega al final de glass.css. Hereda los tokens de
+ * glass.css (--glass-fill, --glass-bg, --glass-border, --glass-shadow,
+ * --glass-blur, --glass-blur-sm, --grad-main). Revertir = quitar el bloque.
+ * ============================================================================ */
+
+/* ---------- Panel de comprobaciones ---------- */
+:root[data-theme="cxnfu"] .setup-steps {
+  background: var(--glass-fill), rgba(16, 8, 32, 0.48);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 22px;
+  box-shadow: var(--glass-shadow);
+}
+:root[data-theme="cxnfu"] .setup-step {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+:root[data-theme="cxnfu"] .setup-step:last-child {
+  border-bottom: 0;
+}
+/* Paso actual: número en degradado; paso hecho: verde solo como estado OK */
+:root[data-theme="cxnfu"] .setup-step.now .step-num {
+  background: var(--grad-main);
+  border-color: rgba(255, 255, 255, 0.32);
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 20px rgba(124, 92, 255, 0.40);
+}
+:root[data-theme="cxnfu"] .setup-step.done .step-num {
+  background: rgba(74, 222, 128, 0.16);
+  border-color: rgba(74, 222, 128, 0.35);
+  color: #4ade80;
+}
+
+/* ---------- Avisos y etiquetas de estado ---------- */
+:root[data-theme="cxnfu"] .setup-extra-issue {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+:root[data-theme="cxnfu"] .runtime-tag.setup-tag-ok {
+  background: rgba(74, 222, 128, 0.14);
+  border-color: rgba(74, 222, 128, 0.32);
+  color: #4ade80;
+}
+:root[data-theme="cxnfu"] .runtime-tag.setup-tag-warn {
+  background: rgba(248, 113, 113, 0.12);
+  border-color: rgba(248, 113, 113, 0.30);
+  color: #f87171;
+}
+:root[data-theme="cxnfu"] .runtime-tag.setup-tag-bad {
+  background: rgba(255, 92, 255, 0.16);
+  border-color: rgba(255, 92, 255, 0.38);
+  color: #FF7CFF;
+}
+:root[data-theme="cxnfu"] .readiness-pill,
+:root[data-theme="cxnfu"] .verify-badge {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  -webkit-backdrop-filter: var(--glass-blur-sm);
+  backdrop-filter: var(--glass-blur-sm);
+}
+:root[data-theme="cxnfu"] .verify-badge[data-status="Verified"] {
+  background: rgba(74, 222, 128, 0.14);
+  border-color: rgba(74, 222, 128, 0.32);
+  color: #4ade80;
+}
+
+/* ---------- Cajón y progreso de shaders ---------- */
+:root[data-theme="cxnfu"] .shader-drawer {
+  background: var(--glass-fill), rgba(16, 8, 32, 0.48);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 22px;
+  box-shadow: var(--glass-shadow);
+}
+:root[data-theme="cxnfu"] .shader-drawer-top {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+}
+:root[data-theme="cxnfu"] .shader-progress .progress-track {
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 999px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+:root[data-theme="cxnfu"] .shader-progress .progress-fill {
+  background: var(--grad-main);
+  border-radius: 999px;
+  box-shadow: 0 0 12px rgba(157, 107, 255, 0.55);
+}
+:root[data-theme="cxnfu"] .shader-counter {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 14px;
+}
+:root[data-theme="cxnfu"] .shader-counter dt {
+  color: #A79FE0;
+}
+:root[data-theme="cxnfu"] .shader-pct {
+  color: #CFC6FF;
+}
+/* ============================================================================
+ * CXNCHER — Liquid Glass · Pantalla: Registros
+ * Selectores del CSS real combinado: .console-shell/.console-toolbar/
+ * .console-actions/.console-surface/.console-output/.console-empty/
+ * .console-autoscroll, .log-row/.log-time/.log-src/.log-severity/.log-msg,
+ * .log-footer, .log-header-actions, .jump-latest.
+ * Solo presentación. Se pega al final de glass.css. Hereda los tokens de
+ * glass.css. Revertir = quitar el bloque.
+ * ============================================================================ */
+
+/* ---------- Consola sobre cristal oscuro ---------- */
+:root[data-theme="cxnfu"] .console-shell {
+  background: var(--glass-fill), rgba(8, 4, 18, 0.55);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 22px;
+  box-shadow: var(--glass-shadow);
+}
+:root[data-theme="cxnfu"] .console-toolbar {
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+:root[data-theme="cxnfu"] .console-surface {
+  background: rgba(8, 4, 18, 0.35);
+}
+:root[data-theme="cxnfu"] .console-output {
+  color: #CFC6FF;
+}
+:root[data-theme="cxnfu"] .console-empty {
+  color: #A79FE0;
+}
+
+/* ---------- Filas del registro ---------- */
+:root[data-theme="cxnfu"] .log-row {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+:root[data-theme="cxnfu"] .log-row:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+:root[data-theme="cxnfu"] .log-time {
+  color: #A79FE0;
+}
+:root[data-theme="cxnfu"] .log-src {
+  color: #B9AFFF;
+}
+:root[data-theme="cxnfu"] .log-row[data-level="warn"] :is(.log-msg, .log-severity) {
+  color: #fbbf24;
+}
+:root[data-theme="cxnfu"] .log-row[data-level="error"] :is(.log-msg, .log-severity) {
+  color: #f87171;
+}
+:root[data-theme="cxnfu"] .log-msg mark {
+  background: rgba(157, 107, 255, 0.35);
+  border-radius: 4px;
+  color: #ffffff;
+}
+
+/* ---------- Pie y acciones de la consola ---------- */
+:root[data-theme="cxnfu"] .log-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.10);
+  background: rgba(255, 255, 255, 0.03);
+}
+:root[data-theme="cxnfu"] .console-autoscroll,
+:root[data-theme="cxnfu"] .jump-latest {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  -webkit-backdrop-filter: var(--glass-blur-sm);
+  backdrop-filter: var(--glass-blur-sm);
+}
+:root[data-theme="cxnfu"] .jump-latest {
+  background: var(--grad-main);
+  border-color: rgba(255, 255, 255, 0.32);
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 20px rgba(124, 92, 255, 0.40);
+}
+/* ============================================================================
+ * CXNCHER — Liquid Glass · Pantalla: Actualizaciones
+ * Selectores del CSS real combinado: .update-banner/-head/-copy/-actions/
+ * -track/-fill, .progress-track/.progress-fill, .compact-update,
+ * .has-update, .rail-update-btn/-label/-ver, .release-notes.
+ * Solo presentación. Se pega al final de glass.css. Hereda los tokens de
+ * glass.css. Revertir = quitar el bloque.
+ * ============================================================================ */
+
+/* ---------- Banner de actualización ---------- */
+:root[data-theme="cxnfu"] .update-banner {
+  background: var(--glass-fill), rgba(16, 8, 32, 0.48);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 22px;
+  box-shadow: var(--glass-shadow);
+}
+:root[data-theme="cxnfu"] .update-banner-head > svg {
+  color: #FF7CFF;
+}
+:root[data-theme="cxnfu"] .update-banner-copy small {
+  color: #A79FE0;
+}
+
+/* ---------- Barra de progreso en degradado ---------- */
+:root[data-theme="cxnfu"] .update-banner-track,
+:root[data-theme="cxnfu"] .progress-track {
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 999px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+:root[data-theme="cxnfu"] .update-banner-fill,
+:root[data-theme="cxnfu"] .progress-fill {
+  background: var(--grad-main);
+  border-radius: 999px;
+  box-shadow: 0 0 12px rgba(157, 107, 255, 0.55);
+}
+:root[data-theme="cxnfu"] .update-banner-track.indeterminate .update-banner-fill,
+:root[data-theme="cxnfu"] .progress-track.indeterminate .progress-fill {
+  background: var(--grad-main);
+}
+
+/* ---------- Indicadores en la barra lateral ---------- */
+:root[data-theme="cxnfu"] .rail-update-btn {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  -webkit-backdrop-filter: var(--glass-blur-sm);
+  backdrop-filter: var(--glass-blur-sm);
+}
+:root[data-theme="cxnfu"] .rail-update-btn.has-update {
+  background: var(--grad-main);
+  border-color: rgba(255, 255, 255, 0.32);
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 20px rgba(124, 92, 255, 0.40);
+}
+:root[data-theme="cxnfu"] .rail-update-ver {
+  color: #A79FE0;
+}
+
+/* ---------- Notas de versión ---------- */
+:root[data-theme="cxnfu"] .release-notes {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 16px;
+  color: #CFC6FF;
+}
+
+/* ---------- Mirada Neón 3D: inclinación, brillo y profundidad ---------- */
+:root[data-theme="cxnfu"] .shell {
+  perspective: 1500px;
+}
+:root[data-theme="cxnfu"] .rail {
+  transform: rotateY(calc(var(--px, 0) * 2.2deg)) rotateX(calc(var(--py, 0) * -1.6deg));
+  transition: transform 0.18s ease-out, background 0.15s ease, box-shadow 0.15s ease;
+}
+:root[data-theme="cxnfu"] .actionbar {
+  transform: rotateY(calc(var(--px, 0) * 1.3deg)) rotateX(calc(var(--py, 0) * -0.9deg));
+  transition: transform 0.18s ease-out;
+}
+:root[data-theme="cxnfu"] .workspace {
+  perspective: 1200px;
+}
+@keyframes glass-page-in {
+  from { opacity: 0; transform: translateY(10px) rotateX(1.6deg); }
+  to { opacity: 1; transform: translateY(0) rotateX(0deg); }
+}
+:root[data-theme="cxnfu"] .workspace > * {
+  animation: glass-page-in 0.45s cubic-bezier(0.22, 0.7, 0.25, 1) both;
+  transform-origin: 50% 0;
+}
+:root[data-theme="cxnfu"] .quick-card,
+:root[data-theme="cxnfu"] .callout,
+:root[data-theme="cxnfu"] .mods-page .card {
+  position: relative;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+:root[data-theme="cxnfu"] .quick-card::after,
+:root[data-theme="cxnfu"] .callout::after,
+:root[data-theme="cxnfu"] .mods-page .card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 92, 255, 0.10), rgba(185, 175, 255, 0.05) 42%, transparent 65%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+:root[data-theme="cxnfu"] .quick-card:hover,
+:root[data-theme="cxnfu"] .callout:hover,
+:root[data-theme="cxnfu"] .mods-page .card:hover {
+  transform: translateY(-2px);
+  border-color: var(--glass-border-hi);
+}
+:root[data-theme="cxnfu"] .quick-card:hover::after,
+:root[data-theme="cxnfu"] .callout:hover::after,
+:root[data-theme="cxnfu"] .mods-page .card:hover::after {
+  opacity: 1;
+}
+:root[data-theme="cxnfu"] .btn-launch {
+  transition: transform 0.15s ease, filter 0.2s ease, box-shadow 0.2s ease;
+}
+:root[data-theme="cxnfu"] .btn-launch:hover {
+  filter: brightness(1.08);
+}
+:root[data-theme="cxnfu"] .btn:active,
+:root[data-theme="cxnfu"] .btn-launch:active,
+:root[data-theme="cxnfu"] .nav-item:active {
+  transform: translateY(1px) scale(0.99);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme="cxnfu"] .workspace > * { animation: none; }
+  :root[data-theme="cxnfu"] .rail,
+  :root[data-theme="cxnfu"] .actionbar { transform: none; transition: none; }
+}
+
+/* ---------- Ajustes finos (detalles de cxnfu, 2026-12-21) ---------- */
+/* Logo: que nunca se salga de la barra lateral, a cualquier ancho. */
+:root[data-theme="cxnfu"] .wordmark-name {
+  font-size: clamp(17px, 1.3vw, 25px);
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+:root[data-theme="cxnfu"] .wordmark {
+  min-width: 0;
+  overflow: hidden;
+}
+/* Títulos de sección: franja con altura garantizada, sin recortes. */
+:root[data-theme="cxnfu"] .section-head,
+:root[data-theme="cxnfu"] .quick-card .section-head {
+  min-height: 42px;
+  align-items: center;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+:root[data-theme="cxnfu"] .section-title {
+  line-height: 1.45;
+}
+/* La barra lateral nunca se sale de su fila ni tapa la barra de acción. */
+:root[data-theme="cxnfu"] .rail {
+  max-height: calc(100% - 36px);
+  min-height: 0;
+}
+:root[data-theme="cxnfu"] .rail-nav {
+  min-height: 0;
+  overflow-y: auto;
+}
+/* Movimiento 3D más notorio: la barra se inclina más y las tarjetas
+   respiran con el cursor (el brillo ya las sigue con --gx/--gy). */
+:root[data-theme="cxnfu"] .rail {
+  transform: rotateY(calc(var(--px, 0) * 3.4deg)) rotateX(calc(var(--py, 0) * -2.4deg));
+}
+:root[data-theme="cxnfu"] .actionbar {
+  transform: rotateY(calc(var(--px, 0) * 2deg)) rotateX(calc(var(--py, 0) * -1.4deg));
+}
+:root[data-theme="cxnfu"] .quick-card:hover,
+:root[data-theme="cxnfu"] .callout:hover {
+  transform: translateY(-2px) rotateX(calc(var(--py, 0) * -1.2deg)) rotateY(calc(var(--px, 0) * 1.2deg));
+}
+:root[data-theme="cxnfu"] .quick-card.glass-tilting,
+:root[data-theme="cxnfu"] .callout.glass-tilting,
+:root[data-theme="cxnfu"] .mods-page .card.glass-tilting {
+  transform: perspective(900px) rotateX(calc(var(--cry, 0) * -4deg)) rotateY(calc(var(--crx, 0) * 4deg)) translateY(-2px);
+  border-color: var(--glass-border-hi);
+}
+
+/* Títulos de sección: la caja del degradado debe contener toda la tinta de la
+   fuente display (si no, background-clip:text recorta las letras por arriba).
+   También se retiñe el degradado a Mirada Neón (fuera el rojo viejo). */
+:root[data-theme="cxnfu"] .section-title {
+  background: linear-gradient(90deg, #E9E4FF 0%, #B9AFFF 55%, #FF5CFF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  display: inline-block;
+  line-height: 3.4;
+  padding-top: 12px;
+  margin-top: -12px;
+}
+:root[data-theme="cxnfu"] .section-head {
+  position: relative;
+  z-index: 1;
+}
+
+
+/* ---------- Fondo animado (video) + velos sobre el video ---------- */
+.bg-video {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+.bg-veils {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(900px 620px at 88% 112%, rgba(255, 92, 255, 0.20), transparent 62%),
+    radial-gradient(1000px 700px at 6% -12%, rgba(124, 92, 255, 0.34), transparent 62%),
+    radial-gradient(680px 480px at 58% 38%, rgba(42, 20, 82, 0.30), transparent 65%),
+    linear-gradient(150deg, rgba(5, 3, 10, 0.84) 0%, rgba(11, 6, 24, 0.76) 55%, rgba(18, 7, 31, 0.80) 100%);
+}
+:root[data-theme="cxnfu"] .app-frame {
+  position: relative;
+  z-index: 1;
+}

@@ -1,0 +1,222 @@
+/* ============================================================================
+ * CXNCHER Launcher — Monochrome Design Token System
+ * ----------------------------------------------------------------------------
+ * Edit any block below (or use the in-app Palette Studio) to re-skin the
+ * entire desktop launcher. Every surface, border, ink, control, and status
+ * indicator inherits directly from these 14 tokens.
+ *
+ * Tokens:
+ *   --bg             Primary window canvas
+ *   --bg-elevated    Cards, side rail, top bar, slide-over panels
+ *   --surface        Inputs, buttons, segmented tracks, badges
+ *   --surface-hover  Hover state for interactive surfaces
+ *   --border         Hairline 1px structural dividers
+ *   --border-strong  Emphasized borders, active outlines, focus frames
+ *   --fg             Primary typography & high-emphasis icons
+ *   --fg-muted       Secondary labels, descriptions, metadata
+ *   --fg-subtle      Tertiary captions, placeholders, inactive glyphs
+ *   --accent         Primary interactive fill (Play button, active ticks)
+ *   --accent-fg      Foreground ink on top of --accent
+ *   --ok             Configured / verified readiness indicator
+ *   --warn           Missing / caution / stderr indicator
+ *   --danger         Error / destructive indicator
+ * ============================================================================ */
+
+:root,
+:root[data-theme="ember"] {
+  color-scheme: dark;
+  --bg: #0c0b0a;
+  --bg-elevated: #141210;
+  --surface: #1c1917;
+  --surface-hover: #26221f;
+  --border: #2a2522;
+  --border-strong: #433b35;
+  --fg: #f5f2ee;
+  --fg-muted: #a89f96;
+  --fg-subtle: #736a62;
+  --accent: #f97316;
+  --accent-fg: #140900;
+  --ok: #4ade80;
+  --warn: #fbbf24;
+  --danger: #f87171;
+}
+
+:root[data-theme="obsidian"] {
+  color-scheme: dark;
+  --bg: #0c0c0c;
+  --bg-elevated: #121212;
+  --surface: #181818;
+  --surface-hover: #222222;
+  --border: #262626;
+  --border-strong: #3e3e3e;
+  --fg: #f2f2f2;
+  --fg-muted: #a3a3a3;
+  --fg-subtle: #6e6e6e;
+  --accent: #f5f5f5;
+  --accent-fg: #0c0c0c;
+  --ok: #7fa68a;
+  --warn: #bfa06c;
+  --danger: #bf7575;
+}
+
+:root[data-theme="paper"] {
+  color-scheme: light;
+  --bg: #f7f6f3;
+  --bg-elevated: #fdfdfc;
+  --surface: #efede8;
+  --surface-hover: #e5e2db;
+  --border: #dedbd4;
+  --border-strong: #b5b0a6;
+  --fg: #141413;
+  --fg-muted: #52504c;
+  --fg-subtle: #827f78;
+  --accent: #141413;
+  --accent-fg: #fdfdfc;
+  --ok: #3f6b4b;
+  --warn: #7e5b20;
+  --danger: #943d3d;
+}
+
+:root[data-theme="zinc"] {
+  color-scheme: dark;
+  --bg: #18181b;
+  --bg-elevated: #1f1f23;
+  --surface: #27272c;
+  --surface-hover: #313138;
+  --border: #32323a;
+  --border-strong: #4d4d59;
+  --fg: #f4f4f6;
+  --fg-muted: #a1a1aa;
+  --fg-subtle: #71717a;
+  --accent: #f4f4f6;
+  --accent-fg: #18181b;
+  --ok: #7ea68d;
+  --warn: #c2a46e;
+  --danger: #c67d81;
+}
+
+:root[data-theme="chalk"] {
+  color-scheme: light;
+  --bg: #e6e6e4;
+  --bg-elevated: #f0f0ee;
+  --surface: #dcdcd9;
+  --surface-hover: #d0d0cc;
+  --border: #c4c4c0;
+  --border-strong: #92928d;
+  --fg: #171717;
+  --fg-muted: #4a4a48;
+  --fg-subtle: #72726f;
+  --accent: #1a1a1a;
+  --accent-fg: #f5f5f3;
+  --ok: #386144;
+  --warn: #755318;
+  --danger: #8c3838;
+}
+
+:root[data-theme="ink"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --bg-elevated: #080808;
+  --surface: #111111;
+  --surface-hover: #1d1d1d;
+  --border: #2c2c2c;
+  --border-strong: #686868;
+  --fg: #ffffff;
+  --fg-muted: #c2c2c2;
+  --fg-subtle: #808080;
+  --accent: #ffffff;
+  --accent-fg: #000000;
+  --ok: #ffffff;
+  --warn: #b8b8b8;
+  --danger: #ffffff;
+}
+
+:root[data-theme="cxnfu"] {
+  color-scheme: dark;
+  --bg: #0a0614;
+  --bg-elevated: #150e26;
+  --surface: #1f1536;
+  --surface-hover: #2c1e4e;
+  --border: #3d2a63;
+  --border-strong: #7050ab;
+  --fg: #f3edff;
+  --fg-muted: #bda9e2;
+  --fg-subtle: #8f7ab5;
+  --accent: #a855f7;
+  --accent-fg: #160a26;
+  --ok: #4ade80;
+  --warn: #fbbf24;
+  --danger: #f87171;
+}
+
+/* ============================================================================
+ * CXNCHER - retoque espectacular del tema cxnfu (pantalla Jugar, rojo/morado)
+ * ========================================================================== */
+:root[data-theme="cxnfu"] .play-stack {
+  background:
+    radial-gradient(640px 320px at 12% -6%, rgba(168, 85, 247, 0.22), transparent 62%),
+    radial-gradient(520px 300px at 98% 112%, rgba(220, 38, 38, 0.13), transparent 62%);
+  border-radius: 16px;
+}
+:root[data-theme="cxnfu"] .btn-launch {
+  border-inline-end: 0;
+  height: 54px;
+  min-width: 196px;
+  padding: 0 36px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: linear-gradient(90deg, #7c3aed 0%, #a855f7 52%, #db2777 100%);
+  border: 1px solid rgba(216, 180, 254, 0.55);
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(147, 51, 234, 0.42);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+:root[data-theme="cxnfu"] .btn-launch:hover:not(:disabled) {
+  filter: brightness(1.13);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(147, 51, 234, 0.55);
+}
+:root[data-theme="cxnfu"] .btn-launch:active:not(:disabled) {
+  transform: translateY(0);
+}
+:root[data-theme="cxnfu"] .quick-card {
+  background: linear-gradient(160deg, rgba(168, 85, 247, 0.1), rgba(220, 38, 38, 0.05) 72%, rgba(0, 0, 0, 0) 100%), var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+:root[data-theme="cxnfu"] .quick-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 6px 22px rgba(124, 58, 237, 0.22);
+}
+:root[data-theme="cxnfu"] .section-title {
+  background: linear-gradient(90deg, #e9d5ff 0%, #c084fc 55%, #f87171 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+:root[data-theme="cxnfu"] .nav-item[aria-selected="true"] {
+  background: linear-gradient(90deg, rgba(124, 58, 237, 0.4), rgba(220, 38, 38, 0.18)), var(--surface);
+  border-color: rgba(168, 85, 247, 0.45);
+  color: #ffffff;
+}
+
+/* Pareja del boton Jugar: misma altura y degradado continuo (evita el corte irregular) */
+:root[data-theme="cxnfu"] .launch-group #launch-more {
+  height: 54px;
+  min-width: 48px;
+  color: #ffffff;
+  background: linear-gradient(90deg, #db2777 0%, #dc2626 100%);
+  border: 1px solid rgba(216, 180, 254, 0.55);
+  border-left: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 0 14px 14px 0;
+  box-shadow: 0 6px 18px rgba(220, 38, 38, 0.3);
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+:root[data-theme="cxnfu"] .launch-group #launch-more:hover:not(:disabled) {
+  filter: brightness(1.13);
+  transform: translateY(-1px);
+}
