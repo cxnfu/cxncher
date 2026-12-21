@@ -1,6 +1,6 @@
 # Offline agent checks
 
-Run `node --test scripts/tests/pr-*.test.mjs evals/*.test.mjs` from the root with Node 24.2+. The nine simulated cases cover delegation, credit, fork safety, independently proven duplicates, timing claims, cold and warm local handoff, active play and paused work. Golden answers and unsafe mutations exercise the grader. The [history tests](history.test.mjs) connect recorded failures to shared fixture IDs and the executable regression index. Release proof requires a prime and a separate warm restart. Local handoff uses one normal start.
+Run `node --test scripts/tests/pr-*.test.mjs evals/*.test.mjs` from the root with Node 24.2+. The [history tests](history.test.mjs) connect recorded failures to shared fixture IDs and the executable regression index. Release proof requires a prime and a separate warm restart. Local handoff uses one normal start.
 
 CI makes no model calls. Only when changing routing, replay one blinded historical case. `node evals/run.mjs prompt` prints simulated requests and answer shapes for inspection. Keep goldens, the grader and earlier answers out of the replay. `node evals/run.mjs grade evals/runs/answers.json` grades a complete saved answer set locally.
 
