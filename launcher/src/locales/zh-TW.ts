@@ -1,6 +1,11 @@
 // Traditional Chinese launcher translations.
 // Adapted from the Simplified Chinese catalog with OpenCC and Taiwan-specific wording.
 export default {
+  "Instagram": "Instagram",
+  "YouTube": "YouTube",
+  "GitHub": "GitHub",
+  "Fluxer": "Fluxer",
+  "Discord": "Discord",
   "cxnfu": "cxnfu",
   "Report sent automatically. Folio: {0}": "報告已自動傳送。編號：{0}",
   "This is exactly what will be sent. Paths and addresses are already removed.": "這正是將要傳送的內容。路徑和位址已被移除。",

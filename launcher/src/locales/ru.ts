@@ -1,5 +1,10 @@
 // English keys are also the fallback strings used by the launcher.
 export default {
+  "Instagram": "Instagram",
+  "YouTube": "YouTube",
+  "GitHub": "GitHub",
+  "Fluxer": "Fluxer",
+  "Discord": "Discord",
   "cxnfu": "cxnfu",
   "Report sent automatically. Folio: {0}": "Отчёт отправлен автоматически. Номер: {0}",
   "This is exactly what will be sent. Paths and addresses are already removed.": "Это именно то, что будет отправлено. Пути и адреса уже удалены.",

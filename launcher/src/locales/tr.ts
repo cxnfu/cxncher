@@ -1,4 +1,9 @@
 export default {
+  "Instagram": "Instagram",
+  "YouTube": "YouTube",
+  "GitHub": "GitHub",
+  "Fluxer": "Fluxer",
+  "Discord": "Discord",
   "cxnfu": "cxnfu",
   "Report sent automatically. Folio: {0}": "Rapor otomatik olarak gönderildi. Kayıt no: {0}",
   "This is exactly what will be sent. Paths and addresses are already removed.": "Gönderilecek olan tam olarak budur. Yollar ve adresler zaten kaldırıldı.",

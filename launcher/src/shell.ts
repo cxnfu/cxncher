@@ -709,6 +709,14 @@ function mountIntro(): void {
   window.setTimeout(() => intro.remove(), 2600)
 }
 
+const socialLinks = [
+  { link: 'instagram', label: 'Instagram', icon: icons.instagram },
+  { link: 'youtube', label: 'YouTube', icon: icons.youtube },
+  { link: 'github', label: 'GitHub', icon: icons.github },
+  { link: 'fluxer', label: 'Fluxer', icon: icons.fluxer },
+  { link: 'discord', label: 'Discord', icon: icons.discord },
+]
+
 function mountShell(): void {
   state.tab = normalizeTab(state.tab)
   app.innerHTML = `
@@ -743,8 +751,10 @@ function mountShell(): void {
           </nav>
           <div class="rail-footer">
             <div class="rail-links">
-              
-              
+              ${socialLinks.map(({ link, label, icon }) => `
+              <button type="button" class="rail-link" data-action="open-link" data-link="${link}" title="${label}" aria-label="${label}">
+                <span class="rail-link-icon">${icon}</span>
+              </button>`).join('')}
             </div>
             ${updateMenu()}
           </div>

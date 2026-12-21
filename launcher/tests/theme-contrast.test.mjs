@@ -38,20 +38,20 @@ test('theme defaults keep descriptions and warnings readable on their actual sur
   }
 })
 
-test('both support links use opaque official brand ink on readable resting and hover backgrounds', () => {
+test('social rail links keep readable icons on their resting and hover surfaces', () => {
   const shell = css('shell.css')
   const link = shell.split('\n.rail-link {')[1].split('}')[0]
-  assert.match(link, /color: var\(--link-fg\);/)
-  for (const selector of ['.rail-link', '.rail-link.kofi']) {
-    const rules = shell.split('\n' + selector + ' {')[1].split('}')[0]
-    const fg = rules.split('--link-fg: ')[1].split(';')[0]
-    for (const key of ['--link-bg', '--link-hi']) {
-      const color = rules.split(key + ': ')[1].split(';')[0]
-      readable(selector + ' ' + key, rgb(fg), rgb(color))
-    }
-  }
-  for (const tag of ['strong', 'small']) {
-    const rules = shell.split('\n.rail-link-text ' + tag + ' {')[1].split('}')[0]
-    assert.doesNotMatch(rules, /opacity:|color:|text-overflow: ellipsis/)
+  assert.match(link, /color: var\(--fg-muted\);/)
+  const hover = shell.split('\n.rail-link:hover {')[1].split('}')[0]
+  assert.match(hover, /color: var\(--accent\);/)
+  for (const { id, tokens } of PALETTE_PRESETS) {
+    // Resting icons are text-like ink: full 4.5:1 against the button surface
+    // (the same pairing the theme test above already proves for page text).
+    readable(id + ' social resting', rgb(tokens['fg-muted']), rgb(tokens.surface))
+    // Hover icons are graphical accents: 3:1 against the raised surface.
+    const a = luminance(rgb(tokens.accent))
+    const b = luminance(rgb(tokens['surface-hover']))
+    const contrast = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)
+    assert.ok(contrast >= 3, id + ' social hover contrast ' + contrast.toFixed(2))
   }
 })

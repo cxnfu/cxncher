@@ -1,4 +1,9 @@
 export default {
+  "Instagram": "Instagram",
+  "YouTube": "YouTube",
+  "GitHub": "GitHub",
+  "Fluxer": "Fluxer",
+  "Discord": "Discord",
   "cxnfu": "cxnfu",
   "Deep purple & crimson — cxnfu signature": "Morado profundo y carmesí — sello de cxnfu",
   "Click or press any key to skip": "Haz clic o presiona cualquier tecla para saltar",

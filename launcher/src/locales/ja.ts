@@ -1,6 +1,11 @@
 // Full Japanese (ja) launcher translations for cxncher.
 // English source text is the fallback and the lookup key. Keep numbered placeholders ({0}, {1}, ...) intact.
 export default {
+  "Instagram": "Instagram",
+  "YouTube": "YouTube",
+  "GitHub": "GitHub",
+  "Fluxer": "Fluxer",
+  "Discord": "Discord",
   "cxnfu": "cxnfu",
   "Report sent automatically. Folio: {0}": "レポートを自動送信しました。受付番号: {0}",
   "This is exactly what will be sent. Paths and addresses are already removed.": "これが送信される内容そのものです。パスとアドレスはすでに除去されています。",

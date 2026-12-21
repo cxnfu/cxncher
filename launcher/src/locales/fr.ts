@@ -1,6 +1,11 @@
 // Traduction française du lanceur cxncher.
 // La clé est le texte anglais source ; utilisez les mêmes arguments numérotés ({0}, {1}…) dans la traduction.
 export default {
+  "Instagram": "Instagram",
+  "YouTube": "YouTube",
+  "GitHub": "GitHub",
+  "Fluxer": "Fluxer",
+  "Discord": "Discord",
   "cxnfu": "cxnfu",
   "Report sent automatically. Folio: {0}": "Rapport envoyé automatiquement. Référence : {0}",
   "This is exactly what will be sent. Paths and addresses are already removed.": "Voici exactement ce qui sera envoyé. Les chemins et adresses ont déjà été supprimés.",

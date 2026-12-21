@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 — 2026-12-21
+
+- Enlaces sociales siempre visibles: fila de botones de cristal al pie
+  de la barra lateral con los perfiles de cxnfu en Instagram, YouTube,
+  GitHub, Fluxer y Discord.
+
 ## 1.0.0 — 2026-12-19
 
 - Primera versión de cxncher: lanzador de escritorio y núcleo de ejecución

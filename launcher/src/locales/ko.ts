@@ -1,6 +1,11 @@
 // Full Korean (ko) launcher translations for cxncher.
 // English source text is the fallback and the lookup key. Keep numbered placeholders ({0}, {1}, ...) intact.
 export default {
+  "Instagram": "Instagram",
+  "YouTube": "YouTube",
+  "GitHub": "GitHub",
+  "Fluxer": "Fluxer",
+  "Discord": "Discord",
   "cxnfu": "cxnfu",
   "Report sent automatically. Folio: {0}": "보고서가 자동으로 전송되었습니다. 접수 번호: {0}",
   "This is exactly what will be sent. Paths and addresses are already removed.": "전송될 내용이 정확히 이것입니다. 경로와 주소는 이미 제거되었습니다.",

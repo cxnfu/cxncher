@@ -387,3 +387,16 @@ fn update_progress_payload() {
         );
     }
 }
+
+#[test]
+fn community_links_include_the_five_social_profiles() {
+    for (name, url) in [
+        ("instagram", "https://www.instagram.com/cxnfu.ai"),
+        ("youtube", "https://www.youtube.com/@cxnfu"),
+        ("github", "https://github.com/cxnfu"),
+        ("fluxer", "https://fluxer.gg/UyQcLkLb"),
+        ("discord", "https://discord.gg/qkCg95USY7"),
+    ] {
+        assert!(COMMUNITY_LINKS.contains(&(name, url)), "missing {name}");
+    }
+}

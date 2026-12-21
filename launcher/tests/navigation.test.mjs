@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { posix } from 'node:path'
 import test from 'node:test'
 import { runInNewContext } from 'node:vm'
@@ -161,4 +162,12 @@ test('Manage profiles opens Settings, focuses the selector and removes the bar w
   s.selectTab('Play')
   assert.equal(bar.hidden, true)
   assert.equal(bar.innerHTML, '')
+})
+
+test('rail social links list the five community profiles in order', () => {
+  const shell = readFileSync(new URL('../src/shell.ts', import.meta.url), 'utf8')
+  const block = shell.split('const socialLinks = [')[1].split(']')[0]
+  const names = [...block.matchAll(/link: '([a-z]+)'/g)].map(match => match[1])
+  assert.deepEqual(names, ['instagram', 'youtube', 'github', 'fluxer', 'discord'])
+  assert.match(shell, /class="rail-link" data-action="open-link" data-link="\$\{link\}"/)
 })

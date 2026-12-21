@@ -1,4 +1,9 @@
 export default {
+  "Instagram": "Instagram",
+  "YouTube": "YouTube",
+  "GitHub": "GitHub",
+  "Fluxer": "Fluxer",
+  "Discord": "Discord",
   "cxnfu": "cxnfu",
   "Report sent automatically. Folio: {0}": "Relatório enviado automaticamente. Protocolo: {0}",
   "This is exactly what will be sent. Paths and addresses are already removed.": "Isso é exatamente o que será enviado. Caminhos e endereços já foram removidos.",

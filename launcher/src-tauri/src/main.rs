@@ -582,6 +582,11 @@ const COMMUNITY_LINKS: &[(&str, &str)] = &[
     ("report-issue", diagnostics::ISSUE_URL),
     ("cxnchercity-releases", "https://github.com/cxnchercity/cxncher/releases"),
     ("nvidia-driver", "https://www.nvidia.com/en-us/geforce/drivers/"),
+    ("instagram", "https://www.instagram.com/cxnfu.ai"),
+    ("youtube", "https://www.youtube.com/@cxnfu"),
+    ("github", "https://github.com/cxnfu"),
+    ("fluxer", "https://fluxer.gg/UyQcLkLb"),
+    ("discord", "https://discord.gg/qkCg95USY7"),
 ];
 
 /// The folder `cxncher.exe` runs from (its runtimes, the MFG ini), or the
