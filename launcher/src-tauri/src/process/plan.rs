@@ -63,8 +63,9 @@ pub(super) fn planned(
     root: &Path,
     kind: Kind,
     translate: bool,
+    display: Option<(u32, u32)>,
 ) -> Result<Command> {
-    planned_with_writes(ctx, config, root, kind, translate, true)
+    planned_with_writes(ctx, config, root, kind, translate, true, display)
 }
 
 fn planned_with_writes(
@@ -74,10 +75,11 @@ fn planned_with_writes(
     kind: Kind,
     translate: bool,
     write: bool,
+    display: Option<(u32, u32)>,
 ) -> Result<Command> {
     let warp = ctx.warp();
     let create = |write| -> Result<Command> {
-        let mut child = build(ctx, config, root, kind, warp.as_deref(), write)?;
+        let mut child = build(ctx, config, root, kind, warp.as_deref(), write, display)?;
         append_action_args(&mut child, config, kind, translate);
         Ok(child)
     };
@@ -101,7 +103,6 @@ pub(super) fn playtest_command(mut config: Config, kind: Kind, vendor: u32) -> R
     if *workers != 0 {
         *workers = (*workers).clamp(5, 8);
     }
-    config.launch.rt = "hardware".into();
     config.validate()?;
     if kind == Kind::Shaders {
         config.launch.prepare_mode = "full".into();
@@ -109,7 +110,7 @@ pub(super) fn playtest_command(mut config: Config, kind: Kind, vendor: u32) -> R
     let ctx = LaunchContext::new(&mut config, kind)?;
     let root = runtime_dir(&config.paths.cxncher_exe)?;
     configure_for_vendor(&mut config, kind, Some(vendor))?;
-    planned_with_writes(&ctx, &config, &root, kind, false, false)
+    planned_with_writes(&ctx, &config, &root, kind, false, false, crate::platform::primary_display())
 }
 
 // Read the saved configuration without settings writes or UI startup.

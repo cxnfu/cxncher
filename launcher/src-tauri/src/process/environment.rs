@@ -126,7 +126,7 @@ pub(super) fn prepare_command_for_adapter(
     kind: Kind,
     warp: Option<&std::ffi::OsStr>,
 ) -> Result<Command> {
-    build(&LaunchContext, config, root, kind, warp, true)
+    build(&LaunchContext, config, root, kind, warp, true, None)
 }
 
 #[cfg(target_os = "linux")]
@@ -142,6 +142,7 @@ pub(crate) fn dry_check(mut config: Config) -> Result<String> {
         Kind::Play,
         ctx.inherited("CXNCHER_WARP"),
         false,
+        crate::platform::primary_display(),
     )?;
     ctx.preflight(&child, true)
 }
@@ -153,6 +154,7 @@ pub(super) fn build(
     kind: Kind,
     warp: Option<&std::ffi::OsStr>,
     write: bool,
+    display: Option<(u32, u32)>,
 ) -> Result<Command> {
     let paths = &config.paths;
     config::validate_runner_target(&paths.cxncher_exe)?;
@@ -341,9 +343,19 @@ pub(super) fn build(
             _ => {}
         }
     }
-    if launch.resolution != DEFAULT {
+    // With Auto and Ultrawide the game fills the display at its own size
+    // and applies uw-options.ini. A requested size would replace both.
+    let output = if launch.resolution != DEFAULT {
+        Some(launch.resolution.as_str())
+    } else if crate::hardware::ultrawide_display(launch.ultrawide, display).is_some() {
+        None
+    } else {
+        let size = crate::hardware::default_resolution(&launch.console, display);
+        (size != crate::hardware::default_resolution(&launch.console, None)).then_some(size)
+    };
+    if let Some(output) = output {
         let resolution = SETTINGS.iter().find(|def| def.key == "resolution").unwrap();
-        child.env(resolution.env.unwrap(), &launch.resolution);
+        child.env(resolution.env.unwrap(), output);
     }
     if launch.dlss_int8 != "off" {
         let dir = resolve_runtime_dir(root, &paths.game_dir, "dlss-int8", "dlssg_sm86.dll")
@@ -353,7 +365,7 @@ pub(super) fn build(
             .env("CXNCHER_DLSS_INT8_DIR", dir);
     }
     child
-        .env("CXNCHER_RT", "hardware")
+        .env("CXNCHER_RT", &launch.rt)
         .env("CXNCHER_ULTRAWIDE", if launch.ultrawide { "1" } else { "0" });
     // Optional mods never block shader preparation or Play. A missing
     // custom folder is reported in Mods and can be cleared there.

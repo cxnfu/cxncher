@@ -325,10 +325,6 @@ impl Config {
                     config.launch.subrender_workers = workers.clamp(5, 8);
                     dirty = true;
                 }
-                if config.launch.rt != "hardware" {
-                    config.launch.rt = "hardware".into();
-                    dirty = true;
-                }
                 if !SUPPORTED_LANGUAGES.contains(&config.language.as_str()) {
                     config.language = default_language();
                     dirty = true;
@@ -785,7 +781,7 @@ mod tests {
     }
 
     #[test]
-    fn migrates_legacy_rt_off_to_hardware() {
+    fn respects_saved_rt_off() {
         let dir = tempfile::tempdir().unwrap();
         fs::write(
             dir.path().join("launcher-config.json"),
@@ -793,7 +789,10 @@ mod tests {
         )
         .unwrap();
         let loaded = Config::load(dir.path()).unwrap();
-        assert_eq!(loaded.launch.rt, "hardware");
+        assert_eq!(loaded.launch.rt, "off");
+        let saved = fs::read_to_string(dir.path().join("launcher-config.json")).unwrap();
+        assert!(saved.contains("\"off\""), "config must not be rewritten: {saved}");
+        assert!(!saved.contains("\"hardware\""), "config must not be rewritten: {saved}");
     }
 
     #[test]

@@ -233,7 +233,7 @@ fn migration_prefers_legacy_sibling_and_persists_repairs() {
         assert_eq!(loaded.paths.cxncher_exe, old.join("cxncher-core.exe"));
         assert_eq!(loaded.language, "auto");
         assert_eq!(loaded.launch.game_language, "auto");
-        assert_eq!(loaded.launch.rt, "hardware");
+        assert_eq!(loaded.launch.rt, "off");
         assert_eq!(loaded.launch.console, "series-x");
         assert_eq!(loaded.launch.ds_input, config::PlayStationInput::Native);
         assert_eq!(loaded.launch.subrender_workers, clamped);
@@ -267,8 +267,14 @@ fn unknown_json_survives_a_clean_read_but_is_dropped_on_rewrite() {
     }
     input["launch"]["rt"] = json!("off");
     fs::write(&file, input.to_string()).unwrap();
-    assert_eq!(Config::load(root).unwrap(), config);
-    assert_eq!(fs::read(&file).unwrap(), saved);
+    let loaded = Config::load(root).unwrap();
+    assert_eq!(loaded.launch.rt, "off");
+    // rt "off" makes the launch options customized, so the legacy Default
+    // profile is renamed and the rewrite drops the unknown fields.
+    assert_eq!(loaded.active_profile, "Profile 1");
+    let rewritten: Value = serde_json::from_slice(&fs::read(&file).unwrap()).unwrap();
+    assert_eq!(rewritten["launch"]["rt"], "off");
+    assert!(rewritten.get("future").is_none());
 }
 
 #[test]
