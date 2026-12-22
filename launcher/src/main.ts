@@ -70,7 +70,6 @@ import {
   runAction,
   selectTab,
   setPaletteOpen,
-  syncWindowMaxState,
   updateChrome,
   updatePaletteTrigger,
   updateSystemBadge,
@@ -548,10 +547,8 @@ async function main(): Promise<void> {
   applyThemeToDocument(state.config.theme)
   wireEvents()
   renderPane()
-  void syncWindowMaxState()
   void applyUiScale()
   window.addEventListener('resize', () => {
-    void syncWindowMaxState()
     void applyUiScale()
   })
 

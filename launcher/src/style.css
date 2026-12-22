@@ -194,10 +194,6 @@ html[dir="rtl"] .console-empty {
   overflow: hidden;
 }
 
-.app-frame.is-maximized {
-  border-width: 0;
-}
-
 /* Custom Stylized Frameless Titlebar */
 .titlebar {
   /* Preserve the Windows caption button order and position. */

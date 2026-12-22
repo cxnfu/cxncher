@@ -76,6 +76,17 @@ const pages: Record<Tab, { label: string; icon: string; page: Page }> = {
 
 const app = document.querySelector<HTMLDivElement>('#app')!
 
+// Manual window dragging for the custom titlebar. The native
+// Tauri drag region is not used on purpose: its double-click
+// toggles maximization, and this window must never maximize.
+app.addEventListener('mousedown', event => {
+  if (event.button !== 0) return
+  const target = event.target as HTMLElement
+  if (!target.closest('[data-drag-region]')) return
+  if (target.closest('button, a, input, select, textarea, label')) return
+  void getCurrentWindow().startDragging().catch(() => { /* Dragging is best-effort outside Tauri. */ })
+})
+
 function getPageTitleHtml(): string {
   return esc(state.tab === 'Play' ? playHeading()[0] : t(state.tab))
 }
@@ -520,10 +531,6 @@ async function runAction(name: string, triggerBtn?: HTMLButtonElement): Promise<
     case 'win-min':
       await getCurrentWindow().minimize()
       break
-    case 'win-max':
-      await getCurrentWindow().toggleMaximize()
-      await syncWindowMaxState()
-      break
     case 'win-close':
       if (!updateLocksClose()) await getCurrentWindow().close()
       break
@@ -667,22 +674,6 @@ async function runAction(name: string, triggerBtn?: HTMLButtonElement): Promise<
   }
 }
 
-async function syncWindowMaxState(): Promise<void> {
-  try {
-    const maximized = await getCurrentWindow().isMaximized()
-    const frame = el('app-frame')
-    if (frame) frame.classList.toggle('is-maximized', maximized)
-    const btn = el<HTMLButtonElement>('win-max-btn')
-    if (btn) {
-      btn.innerHTML = maximized ? icons.winRestore : icons.winMax
-      btn.setAttribute('aria-label', maximized ? t('Restore window') : t('Maximize window'))
-      btn.title = maximized ? t('Restore') : t('Maximize')
-    }
-  } catch {
-    // Ignore when running outside Tauri window context
-  }
-}
-
 let introShown = false
 
 function mountIntro(): void {
@@ -721,19 +712,18 @@ function mountShell(): void {
   state.tab = normalizeTab(state.tab)
   app.innerHTML = `
     <div class="app-frame" id="app-frame">
-      <div class="titlebar" data-tauri-drag-region>
+      <div class="titlebar" data-drag-region>
         <div class="win-controls" role="group" aria-label="${tx('Window controls')}">
           <button type="button" class="win-btn" data-action="win-min" title="${tx('Minimize')}" aria-label="${tx('Minimize window')}">${icons.winMin}</button>
-          <button type="button" class="win-btn" id="win-max-btn" data-action="win-max" title="${tx('Maximize')}" aria-label="${tx('Maximize window')}">${icons.winMax}</button>
           <button type="button" class="win-btn close" data-action="win-close" title="${tx('Close')}" aria-label="${tx('Close window')}">${icons.winClose}</button>
         </div>
       </div>
 
       <div class="shell">
         <aside class="rail" aria-label="${tx('Launcher navigation')}">
-          <div class="wordmark" data-tauri-drag-region aria-label="cxncher ${tx('by cxnfu')}">
-            <span class="wordmark-name" data-tauri-drag-region>cxncher</span>
-            <span class="wordmark-by" data-tauri-drag-region>${tx('by cxnfu')}</span>
+          <div class="wordmark" data-drag-region aria-label="cxncher ${tx('by cxnfu')}">
+            <span class="wordmark-name" data-drag-region>cxncher</span>
+            <span class="wordmark-by" data-drag-region>${tx('by cxnfu')}</span>
           </div>
           <nav class="rail-nav" role="tablist" aria-orientation="vertical" aria-label="${tx('Primary views')}">
             ${Object.entries(pages).map(
@@ -828,7 +818,6 @@ async function changeLanguage(value: string): Promise<void> {
   mountShell()
   renderPane()
   renderNotice()
-  void syncWindowMaxState()
   const canvas = el('canvas')
   if (canvas) canvas.scrollTop = scroll
   el('launcher-language')?.focus({ preventScroll: true })
@@ -861,7 +850,6 @@ export {
   runAction,
   selectTab,
   setPaletteOpen,
-  syncWindowMaxState,
   updateChrome,
   updatePaletteTrigger,
   updateSystemBadge,

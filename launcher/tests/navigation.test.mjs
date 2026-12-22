@@ -171,3 +171,22 @@ test('rail social links list the five community profiles in order', () => {
   assert.deepEqual(names, ['instagram', 'youtube', 'github', 'fluxer', 'discord'])
   assert.match(shell, /class="rail-link" data-action="open-link" data-link="\$\{link\}"/)
 })
+
+test('window cannot be maximized by any path', () => {
+  const shell = readFileSync(new URL('../src/shell.ts', import.meta.url), 'utf8')
+  const main = readFileSync(new URL('../src/main.ts', import.meta.url), 'utf8')
+  const runnerActions = readFileSync(new URL('../src/runner-actions.ts', import.meta.url), 'utf8')
+  const capabilities = readFileSync(new URL('../src-tauri/capabilities/main.json', import.meta.url), 'utf8')
+  for (const source of [shell, main, runnerActions]) {
+    assert.doesNotMatch(source, /toggleMaximize/)
+    assert.doesNotMatch(source, /isMaximized/)
+    assert.doesNotMatch(source, /data-tauri-drag-region/)
+  }
+  assert.doesNotMatch(shell, /win-max/)
+  assert.doesNotMatch(shell, /syncWindowMaxState/)
+  assert.doesNotMatch(main, /syncWindowMaxState/)
+  assert.doesNotMatch(capabilities, /allow-toggle-maximize/)
+  assert.doesNotMatch(capabilities, /allow-is-maximized/)
+  assert.match(shell, /data-drag-region/)
+  assert.match(shell, /startDragging\(\)/)
+})

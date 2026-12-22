@@ -223,7 +223,7 @@ export async function resolvePendingImport(app: HTMLElement): Promise<void> {
       state.boot.notice = String(error)
     }
     if (!state.boot.platform.importPath) break
-    app.innerHTML = `<main class="import-review" data-tauri-drag-region>
+    app.innerHTML = `<main class="import-review" data-drag-region>
       <h1 class="page-title">${tx('Previous launcher settings')}</h1>
       <p role="status">${esc(state.boot.notice ?? '')}</p>
       <p><bdi dir="ltr">${esc(state.boot.platform.importPath)}</bdi></p>

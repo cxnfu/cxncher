@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.3 — 2026-12-21
+
+- Corrección: la ventana ya no se puede maximizar por ningún camino;
+  el botón de maximizar desaparece de la barra de título.
+
 ## 1.0.2 — 2026-12-21
 
 - La ventana del lanzador queda de tamaño fijo: se ajusta a la pantalla
