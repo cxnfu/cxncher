@@ -40,6 +40,39 @@ impl From<&tauri::Monitor> for WorkArea {
     }
 }
 
+/// The launcher window has exactly one size: the design size below, shrunk
+/// only when the work area of the monitor it opens on is smaller than that.
+const TARGET_WIDTH: f64 = 2001.;
+const TARGET_HEIGHT: f64 = 1252.;
+
+/// Fixed logical window size for a work area given in logical units: the
+/// target size, never exceeding the available space on either axis.
+fn fixed_logical_size(available_width: f64, available_height: f64) -> (f64, f64) {
+    (
+        TARGET_WIDTH.min(available_width).max(1.),
+        TARGET_HEIGHT.min(available_height).max(1.),
+    )
+}
+
+impl WorkArea {
+    /// Fixed logical window size for this monitor's work area.
+    fn fixed_size(&self) -> (f64, f64) {
+        fixed_logical_size(
+            f64::from(self.size.width) / self.scale,
+            f64::from(self.size.height) / self.scale,
+        )
+    }
+
+    /// The same fixed size in physical pixels, the units placements use.
+    fn fixed_physical_size(&self) -> (u32, u32) {
+        let (width, height) = self.fixed_size();
+        (
+            (width * self.scale).round() as u32,
+            (height * self.scale).round() as u32,
+        )
+    }
+}
+
 impl Placement {
     fn monitor(self, monitors: impl Iterator<Item = WorkArea>) -> Option<WorkArea> {
         // Use wide arithmetic even for invalid input and monitors left of the primary.
@@ -254,21 +287,51 @@ pub fn open(app: &AppHandle) -> anyhow::Result<()> {
     let config = &app.config().app.windows[0];
     let enabled = Config::read_saved(base).is_ok_and(|c| c.is_none_or(|c| c.remember_window_state));
     let saved = if enabled { read_saved(base) } else { None };
-    let restore = saved.and_then(|p| {
-        let monitors = app.available_monitors().ok()?;
-        p.fit(
-            monitors.iter().map(WorkArea::from),
-            (
-                config.min_width.unwrap_or_default(),
-                config.min_height.unwrap_or_default(),
-            ),
-        )
+    // The size is fixed by the monitor the window opens on, so a saved size
+    // (or a saved maximize) never comes back: only the position is restored,
+    // clamped so the fixed rectangle always stays fully on screen.
+    let monitors = app.available_monitors().unwrap_or_default();
+    let areas: Vec<WorkArea> = monitors.iter().map(WorkArea::from).collect();
+    let target = saved
+        .and_then(|p| p.monitor(areas.iter().copied()))
+        .or_else(|| {
+            app.primary_monitor()
+                .ok()
+                .flatten()
+                .map(|m| WorkArea::from(&m))
+        })
+        .or_else(|| areas.first().copied());
+    let (fixed_width, fixed_height) =
+        target.map_or((TARGET_WIDTH, TARGET_HEIGHT), |m| m.fixed_size());
+    let restore = target.and_then(|monitor| {
+        let (width, height) = monitor.fixed_physical_size();
+        let candidate = match saved {
+            Some(p) => Placement {
+                width,
+                height,
+                maximized: false,
+                ..p
+            },
+            None => Placement {
+                x: monitor.origin.x + (monitor.size.width.saturating_sub(width) / 2) as i32,
+                y: monitor.origin.y + (monitor.size.height.saturating_sub(height) / 2) as i32,
+                width,
+                height,
+                maximized: false,
+            },
+        };
+        candidate.fit(areas.iter().copied(), (0., 0.))
     });
 
     let directory = webview_directory(base)?;
     let build = |visible| {
         tauri::WebviewWindowBuilder::from_config(app, config)?
             .data_directory(directory.clone())
+            .inner_size(fixed_width, fixed_height)
+            .min_inner_size(fixed_width, fixed_height)
+            .max_inner_size(fixed_width, fixed_height)
+            .resizable(false)
+            .maximizable(false)
             .visible(visible)
             .build()
     };
@@ -283,13 +346,17 @@ pub fn open(app: &AppHandle) -> anyhow::Result<()> {
     let webview = webview?;
     let window = webview.as_ref().window();
     if let Some(p) = restore {
-        // Placement is best effort. Some compositors do not allow positioning.
+        // Position is best effort. Some compositors do not allow positioning.
         let _ = window.set_position(PhysicalPosition::new(p.x, p.y));
+        // Pin the exact physical size on the target monitor as well: the
+        // builder works in logical units of the creation monitor, whose scale
+        // can differ from the scale of the monitor the window opens on.
         let _ = window.set_size(PhysicalSize::new(p.width, p.height));
-        if p.maximized {
-            let _ = window.maximize();
-        }
+        let _ = window.set_min_size(Some(PhysicalSize::new(p.width, p.height)));
+        let _ = window.set_max_size(Some(PhysicalSize::new(p.width, p.height)));
     }
+    let _ = window.set_resizable(false);
+    let _ = window.set_maximizable(false);
     let cache = Arc::new(Mutex::new(Cache {
         enabled,
         last: Placement::capture(&window, restore, false).unwrap_or(restore),
@@ -485,6 +552,35 @@ mod tests {
                 ..NORMAL
             })
         );
+    }
+
+    #[test]
+    fn fixed_size_is_the_design_size_or_the_work_area_when_smaller() {
+        // A monitor at least as large as the design gets it exactly.
+        assert_eq!(fixed_logical_size(2560., 1440.), (2001., 1252.));
+        assert_eq!(fixed_logical_size(2001., 1252.), (2001., 1252.));
+        // A 1920x1080 screen behind a taskbar: the window shrinks to the
+        // work area on both axes instead of opening larger than the display.
+        assert_eq!(fixed_logical_size(1920., 1040.), (1920., 1040.));
+        // A very small display is never exceeded on either axis.
+        assert_eq!(fixed_logical_size(800., 600.), (800., 600.));
+        assert_eq!(fixed_logical_size(1366., 728.), (1366., 728.));
+        // DPI: a 3840x2160 physical work area at 200% is 1920x1080 logical,
+        // and the physical fixed size is that whole work area again.
+        let hidpi = WorkArea {
+            origin: PhysicalPosition::new(0, 0),
+            size: PhysicalSize::new(3840, 2160),
+            scale: 2.,
+        };
+        assert_eq!(hidpi.fixed_size(), (1920., 1080.));
+        assert_eq!(hidpi.fixed_physical_size(), (3840, 2160));
+        // A 2560x1440 monitor at 100% gets the design size in physical pixels.
+        let main = WorkArea {
+            origin: PhysicalPosition::new(0, 0),
+            size: PhysicalSize::new(2560, 1400),
+            scale: 1.,
+        };
+        assert_eq!(main.fixed_physical_size(), (2001, 1252));
     }
 
     #[test]

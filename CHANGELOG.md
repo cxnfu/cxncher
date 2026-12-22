@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2 — 2026-12-21
+
+- La ventana del lanzador queda de tamaño fijo: se ajusta a la pantalla
+  al abrir y ya no se puede redimensionar.
+
 ## 1.0.1 — 2026-12-21
 
 - Enlaces sociales siempre visibles: fila de botones de cristal al pie
