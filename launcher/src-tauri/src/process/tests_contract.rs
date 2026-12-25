@@ -52,7 +52,7 @@ fn shared() -> Env {
     env.extend([
         ("CXNCHER_DLSS_PATH", "@/dlss"),
         ("CXNCHER_FSR_PATH", "@/fsr"),
-        ("CXNCHER_RT", "hardware"),
+        ("CXNCHER_RT", "off"),
         ("CXNCHER_ULTRAWIDE", "0"),
         ("CXNCHER_XESS_PATH", "@/xess"),
     ]);
@@ -199,6 +199,7 @@ fn configured_play_and_balanced_have_distinct_environment_contracts() {
         ("CXNCHER_MIP_BIAS", "-0.5"),
         ("CXNCHER_NO_MODS", "1"),
         ("CXNCHER_RESOLUTION", "2560x1440"),
+        ("CXNCHER_RT", "hardware"),
         ("CXNCHER_STREAMLINE_DIR", "@/game $ 雪/bin/streamline"),
         ("CXNCHER_ULTRAWIDE", "1"),
         ("CXNCHER_XESS_PATH", "@/game $ 雪/bin/xess"),

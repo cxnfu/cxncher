@@ -209,6 +209,28 @@ fn child_env<'a>(child: &'a Command, name: &str) -> Option<&'a std::ffi::OsStr> 
 }
 
 #[test]
+fn series_s_always_runs_without_ray_tracing() {
+    let temp = tempfile::tempdir().unwrap();
+    let root = temp.path();
+    let mut cfg = shader_config(root);
+    cfg.launch.prepare_mode = "balanced".into();
+    for (console, saved, expected) in [
+        ("series-s", "hardware", "off"),
+        ("series-s", "off", "off"),
+        ("series-x", "hardware", "hardware"),
+        ("series-x", "off", "off"),
+    ] {
+        cfg.launch.console = console.into();
+        cfg.launch.rt = saved.into();
+        for kind in [Kind::Play, Kind::Shaders] {
+            let child = prepare_command_for_adapter(&cfg, root, kind, None).unwrap();
+            assert_eq!(child_env(&child, "CXNCHER_RT"), Some(std::ffi::OsStr::new(expected)), "{console} {saved}");
+        }
+        assert_eq!(cfg.launch.rt, saved);
+    }
+}
+
+#[test]
 fn shader_preparation_forwards_the_profile_without_creating_it() {
     let temp = tempfile::tempdir().unwrap();
     let root = temp.path();

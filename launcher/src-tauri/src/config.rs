@@ -120,6 +120,11 @@ pub struct LaunchOptions {
 }
 
 impl LaunchOptions {
+    /// Series S runs without ray tracing. The saved choice stays for Series X.
+    pub(crate) fn effective_rt(&self) -> &str {
+        if self.console == "series-s" { "off" } else { &self.rt }
+    }
+
     /// Strips machine- and user-local fields (DLL path, DLC entitlements,
     /// language, mod/debug/window preferences) so shared profiles carry only
     /// portable graphics and input tuning.
@@ -323,6 +328,10 @@ impl Config {
                 let workers = config.launch.subrender_workers;
                 if workers != 0 && !(5..=8).contains(&workers) {
                     config.launch.subrender_workers = workers.clamp(5, 8);
+                    dirty = true;
+                }
+                if config.launch.rt != "hardware" {
+                    config.launch.rt = "hardware".into();
                     dirty = true;
                 }
                 if !SUPPORTED_LANGUAGES.contains(&config.language.as_str()) {
@@ -781,7 +790,7 @@ mod tests {
     }
 
     #[test]
-    fn respects_saved_rt_off() {
+    fn migrates_legacy_rt_off_to_hardware() {
         let dir = tempfile::tempdir().unwrap();
         fs::write(
             dir.path().join("launcher-config.json"),
@@ -789,10 +798,7 @@ mod tests {
         )
         .unwrap();
         let loaded = Config::load(dir.path()).unwrap();
-        assert_eq!(loaded.launch.rt, "off");
-        let saved = fs::read_to_string(dir.path().join("launcher-config.json")).unwrap();
-        assert!(saved.contains("\"off\""), "config must not be rewritten: {saved}");
-        assert!(!saved.contains("\"hardware\""), "config must not be rewritten: {saved}");
+        assert_eq!(loaded.launch.rt, "hardware");
     }
 
     #[test]

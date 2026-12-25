@@ -2405,7 +2405,7 @@ pub(crate) fn structure(list: &HostList, title: Option<u64>, hash: &str, view: u
     // world frames after a driver cache rebuild, device removed 0x887A0006. A view of an
     // address outside that memory still gets the empty one. `CXNCHER_DROP_UNBUILT_RT=0` binds the
     // empty one as before.
-    if drop_unbuilt()
+    if waits_for_build(off(), drop_unbuilt())
         && let Some(t) = title.filter(|&t| t != 0 && in_structure_memory(t))
     {
         count(hash, P_DROPPED);
@@ -2429,6 +2429,22 @@ fn in_structure_memory(at: u64) -> bool {
 /// Other adapters retain the existing empty-TLAS fallback by default.
 fn drop_unbuilt() -> bool {
     crate::vendor::policy().drop_unbuilt_rt
+}
+
+/// Whether a dispatch that traces a top level with no build yet is dropped until it has one.
+/// Under `CXNCHER_RT=off` no build ever comes: dropping would leave the title's light and shadow
+/// targets unwritten for the whole session, so those rays trace the empty top level (all miss).
+fn waits_for_build(off: bool, drop_unbuilt: bool) -> bool {
+    drop_unbuilt && !off
+}
+
+#[cfg(test)]
+#[test]
+fn rt_off_never_waits_for_a_build() {
+    assert!(waits_for_build(false, true));
+    assert!(!waits_for_build(false, false));
+    assert!(!waits_for_build(true, true));
+    assert!(!waits_for_build(true, false));
 }
 
 /// A dispatch of the program `hash` dropped by [`drop_unbuilt`]'s rule: said once per program.

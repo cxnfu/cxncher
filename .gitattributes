@@ -1,0 +1,2 @@
+# These files ship as they are, and their published hashes use LF.
+shaders/replace/** text eol=lf

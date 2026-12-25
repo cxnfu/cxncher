@@ -43,8 +43,8 @@ pub fn initial(base: &Path) -> Config {
         .filter(|dir| !dir.as_os_str().is_empty())
         .flat_map(|dir| {
             [
-                dir.join("cxncher.exe"),
-                dir.join("bin").join("cxncher.exe"),
+                dir.join("cxncher-core.exe"),
+                dir.join("bin").join("cxncher-core.exe"),
                 dir.join("cxncher.exe"),
                 dir.join("bin").join("cxncher.exe"),
             ]
